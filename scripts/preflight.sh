@@ -65,7 +65,7 @@ fi
 if command -v agentcore >/dev/null 2>&1; then
   ok "AgentCore CLI $(agentcore --version 2>/dev/null || echo '')"
 else
-  warn "agentcore not on PATH. Install: npm install -g @aws/agentcore"
+  warn "agentcore not on PATH. Install: npm install -g @aws/agentcore@v0-latest"
 fi
 
 # ------------------------------------------------------------ target file
