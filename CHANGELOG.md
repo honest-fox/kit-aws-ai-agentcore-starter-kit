@@ -4,6 +4,19 @@ All notable changes to Kit are documented here. Kit follows
 [Semantic Versioning](https://semver.org/): while the version is `0.x`,
 the deployed resource shape may change between minor versions.
 
+## [0.2.2] — 2026-12-31
+
+Deploy fixes. Kit 0.2.1 no longer deploys as shipped; this release does.
+
+- **The AgentCore CLI install is pinned to v0** (`@aws/agentcore@v0-latest`)
+  in the README, the deployment guide and the `scripts/preflight.sh` hint.
+  Unpinned, npm now installs the v1 CLI, which fails to deploy Kit with
+  `NoStack`.
+- **The three managed evaluators move from Claude Sonnet 4.5 to Sonnet
+  4.6** (`agentcore/agentcore.json`). Bedrock marks 4.5 as Legacy and
+  rejects it, which rolled back the whole stack.
+- The deployment guide has troubleshooting entries for both failures.
+
 ## [0.2.1] — 2026-10-12
 
 Dependency security updates. No change to how the agent behaves, and
@@ -226,6 +239,7 @@ documented.
 - API defaults (2,000 requests/day, 20,000-character prompts) are sized
   for evaluation, not production.
 
+[0.2.2]: https://github.com/honest-fox/kit-aws-ai-agentcore-starter-kit/releases/tag/v0.2.2
 [0.2.1]: https://github.com/honest-fox/kit-aws-ai-agentcore-starter-kit/releases/tag/v0.2.1
 [0.2.0]: https://github.com/honest-fox/kit-aws-ai-agentcore-starter-kit/releases/tag/v0.2.0
 [0.1.0]: https://github.com/honest-fox/kit-aws-ai-agentcore-starter-kit/releases/tag/v0.1.0
